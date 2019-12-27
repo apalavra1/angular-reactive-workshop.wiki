@@ -3,7 +3,7 @@
 ```
 import { Project } from './../../projects/project.model';
 
-const initialProjects: Project[] = [
+export const initialProjects: Project[] = [
   {
     id: '1',
     title: 'Project One',
