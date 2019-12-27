@@ -83,6 +83,7 @@ export { ProjectsState } from './lib/state/projects/projects.reducer';
 ```
 ```
 // core-data.module.ts
+//...
 import { StateModule } from './state/state.module';
 @NgModule({
   //...
