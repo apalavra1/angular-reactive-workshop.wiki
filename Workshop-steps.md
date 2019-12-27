@@ -78,9 +78,19 @@ export const reducers: ActionReducerMap<AppState> = {
 };
 ```
 ```
-// common-data/index.ts
+// core-data/index.ts
 export { ProjectsState } from './lib/state/projects/projects.reducer';
 ```
+```
+// core-data.module.ts
+import { StateModule } from './state/state.module';
+@NgModule({
+  //...
+  imports: [CommonModule, HttpClientModule, StateModule],
+})
+export class CoreDataModule { }
+```
+
 ```
 // Component
 import { Component, OnInit } from '@angular/core';
