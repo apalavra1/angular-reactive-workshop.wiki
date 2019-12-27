@@ -1,7 +1,7 @@
 ## Step Zero: Helper Methods
 
 ```
-import { Project } from './../../projects/project.model';
+import { Project } from '../../projects/project.model';
 
 export const initialProjects: Project[] = [
   {
