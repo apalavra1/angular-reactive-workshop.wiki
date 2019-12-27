@@ -667,8 +667,8 @@ import { Actions, Effect } from '@ngrx/effects';
 import { DataPersistence } from '@nrwl/nx';
 import { map } from 'rxjs/operators';
 
-import { Project } from './../../core/projects/project.model';
-import { ProjectsService } from './../../core/projects/projects.service';
+import { Project } from '../../projects/project.model';
+import { ProjectsService } from '../../projects/projects.service';
 import {
   AddProject,
   DeleteProject,
@@ -717,7 +717,7 @@ export class ProjectsEffects {
   @Effect()
   deleteProject$ = this.dataPersistence.pessimisticUpdate(ProjectsActionTypes.DeleteProject, {
     run: (action: DeleteProject, state: ProjectsState) => {
-      return this.projectsService.delete(action.payload).pipe(map((res: Project) => new ProjectDeleted(res)))
+      return this.projectsService.delete(action.payload).pipe(map((res: Project) => new ProjectDeleted(action.payload.id)))
     },
     onError: (action: DeleteProject, error) => {
       console.error('Error', error);
