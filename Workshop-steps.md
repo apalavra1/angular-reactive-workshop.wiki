@@ -53,7 +53,7 @@ export const initialState: ProjectsState = {
 
 export function projectsReducer(
   state = initialState,
-  action: Action
+  action
 ): ProjectsState {
   switch (action.type) {
     default:
